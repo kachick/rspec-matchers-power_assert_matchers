@@ -3,5 +3,24 @@
   "extends": [
     "github>kachick/renovate-config//presets/default.jsonc",
     "github>kachick/renovate-config//presets/bundler.jsonc"
+  ],
+  "packageRules": [
+    // Keep gemfiles/oldest.gemfile pinned so CI tests the oldest supported versions.
+    {
+      "description": "Disable updates in gemfiles/oldest.gemfile used for minimum version testing",
+      "matchFileNames": [
+        "gemfiles/oldest.gemfile"
+      ],
+      "enabled": false
+    },
+    // Widen gemspec bounds instead of bumping lower bounds so oldest tests keep working
+    // while allowing newer major versions.
+    {
+      "description": "Widen gemspec version ranges to keep minimum supported versions",
+      "matchManagers": [
+        "gemspec"
+      ],
+      "rangeStrategy": "widen"
+    }
   ]
 }
